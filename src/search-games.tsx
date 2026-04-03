@@ -12,9 +12,8 @@ import { useState } from "react";
 import { useGames } from "./lib/db";
 import { Game } from "./lib/types";
 import { getPlaynitePath } from "./lib/preferences";
-import { searchGames } from "./lib/utils";
+import { searchGames, getGameIconPath } from "./lib/utils";
 import { launchGame } from "./lib/editor";
-import path from "path";
 
 const PAGE_SIZE = 50;
 
@@ -127,13 +126,7 @@ function GameItem(props: { game: Game; index: number }) {
 
   const getGameIcon = () => {
     if (game.icon && game.icon.length > 0) {
-      const iconPath = path.join(
-        getPlaynitePath(),
-        "library",
-        "files",
-        game.icon,
-      );
-      return { fileIcon: iconPath };
+      return getGameIconPath(game.icon, getPlaynitePath());
     }
     return { source: Icon.Game, fallback: Icon.Game };
   };
