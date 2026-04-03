@@ -120,7 +120,6 @@ export default function Command() {
 
 function GameItem(props: { game: Game; index: number }) {
   const game = props.game;
-  const [detailVisible, setDetailVisible] = useState(false);
 
   const handleLaunch = async () => {
     await launchGame(game.id);
@@ -143,64 +142,60 @@ function GameItem(props: { game: Game; index: number }) {
     typeof game.source === "object" ? game.source?.Name : game.source;
 
   return (
-    <>
-      <List.Item
-        title={game.name}
-        subtitle={sourceName}
-        icon={getGameIcon()}
-        actions={
-          <ActionPanel>
-            <ActionPanel.Section>
-              <Action
-                title="Launch Game"
-                icon={Icon.Play}
-                onAction={handleLaunch}
-              />
-              <Action
-                title="Show Details"
-                icon={Icon.Info}
-                onAction={() => setDetailVisible(true)}
-              />
-            </ActionPanel.Section>
-            <ActionPanel.Section>
-              <Action.ShowInFinder
-                path={game.executable}
-                shortcut={{ modifiers: ["cmd"], key: "f" }}
-              />
-              <Action.OpenWith
-                path={game.executable}
-                shortcut={{ modifiers: ["cmd"], key: "o" }}
-              />
-            </ActionPanel.Section>
-            <ActionPanel.Section>
-              <Action.CopyToClipboard
-                title="Copy Game Name"
-                content={game.name}
-                shortcut={{ modifiers: ["cmd"], key: "." }}
-              />
-              <Action.CopyToClipboard title="Copy Game ID" content={game.id} />
-            </ActionPanel.Section>
-          </ActionPanel>
-        }
-      />
-      {detailVisible && (
-        <Detail
-          markdown={getGameDetailMarkdown(game)}
-          actions={
-            <ActionPanel>
-              <Action
-                title="Launch Game"
-                icon={Icon.Play}
-                onAction={handleLaunch}
-              />
-              <Action.ShowInFinder path={game.executable} />
-              <Action.OpenWith path={game.executable} />
-            </ActionPanel>
-          }
-          onPop={() => setDetailVisible(false)}
-        />
-      )}
-    </>
+    <List.Item
+      title={game.name}
+      subtitle={sourceName}
+      icon={getGameIcon()}
+      actions={
+        <ActionPanel>
+          <ActionPanel.Section>
+            <Action
+              title="Launch Game"
+              icon={Icon.Play}
+              onAction={handleLaunch}
+            />
+            <Action.Push
+              title="Show Details"
+              icon={Icon.Info}
+              target={
+                <Detail
+                  markdown={getGameDetailMarkdown(game)}
+                  actions={
+                    <ActionPanel>
+                      <Action
+                        title="Launch Game"
+                        icon={Icon.Play}
+                        onAction={handleLaunch}
+                      />
+                      <Action.ShowInFinder path={game.executable} />
+                      <Action.OpenWith path={game.executable} />
+                    </ActionPanel>
+                  }
+                />
+              }
+            />
+          </ActionPanel.Section>
+          <ActionPanel.Section>
+            <Action.ShowInFinder
+              path={game.executable}
+              shortcut={{ modifiers: ["cmd"], key: "f" }}
+            />
+            <Action.OpenWith
+              path={game.executable}
+              shortcut={{ modifiers: ["cmd"], key: "o" }}
+            />
+          </ActionPanel.Section>
+          <ActionPanel.Section>
+            <Action.CopyToClipboard
+              title="Copy Game Name"
+              content={game.name}
+              shortcut={{ modifiers: ["cmd"], key: "." }}
+            />
+            <Action.CopyToClipboard title="Copy Game ID" content={game.id} />
+          </ActionPanel.Section>
+        </ActionPanel>
+      }
+    />
   );
 }
 
