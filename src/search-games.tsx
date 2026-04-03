@@ -52,7 +52,6 @@ export default function Command() {
   const allGames = Array.isArray(gamesData?.data?.games)
     ? gamesData.data.games
     : [];
-  console.log("allGames count:", allGames.length);
   const filtered = searchGames(allGames, searchText);
   const sorted = [...filtered].sort((a, b) => {
     if (sortBy === "name")

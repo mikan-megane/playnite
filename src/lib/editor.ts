@@ -13,8 +13,6 @@ export async function getPlaynitePathFromApps(): Promise<string | undefined> {
 }
 
 export async function launchGame(gameId: string): Promise<void> {
-  console.log("launchGame called with id:", gameId);
-
   let playnitePath = await getPlaynitePathFromApps();
 
   if (!playnitePath) {
@@ -27,23 +25,16 @@ export async function launchGame(gameId: string): Promise<void> {
   }
 
   if (playnitePath) {
-    console.log("Using Playnite path:", playnitePath);
     return new Promise<void>((resolve) => {
       if (isWin) {
-        exec(`"${playnitePath}" --start ${gameId}`, (error) => {
-          if (error) console.log("Error:", error);
-          else console.log("Started game");
+        exec(`"${playnitePath}" --start ${gameId}`, () => {
           resolve();
         });
       } else {
-        exec(`open -a "${playnitePath}" --args --start ${gameId}`, (error) => {
-          if (error) console.log("Error:", error);
-          else console.log("Started game");
+        exec(`open -a "${playnitePath}" --args --start ${gameId}`, () => {
           resolve();
         });
       }
     });
-  } else {
-    console.log("Playnite not found");
   }
 }

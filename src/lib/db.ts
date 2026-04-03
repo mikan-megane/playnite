@@ -53,11 +53,8 @@ export async function useGames(): Promise<{
       return { data: undefined, isLoading: false, error: true };
     }
 
-    console.log("games count:", games.length);
-    console.log("Returning data with games:", games.length);
     return { data: { games }, isLoading: false, error: false };
-  } catch (e) {
-    console.log("Error reading games:", e);
+  } catch {
     return { data: undefined, isLoading: false, error: true };
   }
 }
